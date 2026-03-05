@@ -1,31 +1,51 @@
 import { Link } from 'react-router-dom';
 
+const footerLinks = {
+  'Магазин': [
+    { to: '/catalog', label: 'Каталог' },
+    { to: '/catalog?cat=serums', label: 'Сыворотки' },
+    { to: '/catalog?cat=creams', label: 'Кремы' },
+    { to: '/catalog?cat=cleansing', label: 'Очищение' },
+  ],
+  'Компания': [
+    { to: '/about', label: 'О бренде' },
+    { to: '/science', label: 'Наука' },
+    { to: '/faq', label: 'FAQ' },
+    { to: '/contact', label: 'Контакты' },
+  ],
+};
+
 export default function Footer() {
   return (
-    <footer className="border-t border-border bg-card">
-      <div className="container mx-auto px-4 md:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          <div>
-            <h3 className="font-display font-bold text-lg mb-3">Формула Северной Красоты</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Адаптивная дермакосметика с арктическими компонентами. Биоферментация. Наука. Экология.
+    <footer className="border-t border-border">
+      <div className="container mx-auto px-4 md:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+          <div className="md:col-span-2">
+            <h3 className="font-display font-semibold text-base mb-3">FormulaSK</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
+              Адаптивная дермакосметика с арктическими адаптогенами. 
+              Scientific clean beauty из самого сердца Севера.
             </p>
           </div>
-          <div>
-            <h4 className="font-display font-semibold text-sm mb-3 text-muted-foreground uppercase tracking-wider">Навигация</h4>
-            <div className="flex flex-col gap-2">
-              <Link to="/catalog" className="text-sm text-foreground hover:text-primary transition-colors">Каталог</Link>
-              <Link to="/account" className="text-sm text-foreground hover:text-primary transition-colors">Личный кабинет</Link>
+          {Object.entries(footerLinks).map(([title, links]) => (
+            <div key={title}>
+              <h4 className="text-xs tracking-[0.2em] uppercase text-muted-foreground mb-4">{title}</h4>
+              <div className="flex flex-col gap-2.5">
+                {links.map(l => (
+                  <Link key={l.to} to={l.to} className="text-sm text-foreground hover:text-muted-foreground transition-colors">
+                    {l.label}
+                  </Link>
+                ))}
+              </div>
             </div>
-          </div>
-          <div>
-            <h4 className="font-display font-semibold text-sm mb-3 text-muted-foreground uppercase tracking-wider">Контакты</h4>
-            <p className="text-sm text-muted-foreground">info@formula-sk.ru</p>
-            <p className="text-sm text-muted-foreground">+7 (800) 555-00-00</p>
-          </div>
+          ))}
         </div>
-        <div className="border-t border-border pt-6 text-center">
-          <p className="text-xs text-muted-foreground">© 2026 Формула Северной Красоты. Все права защищены.</p>
+        <div className="border-t border-border pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-muted-foreground">© 2026 FormulaSK. Все права защищены.</p>
+          <div className="flex gap-6">
+            <a href="mailto:info@formula-sk.ru" className="text-xs text-muted-foreground hover:text-foreground transition-colors">info@formula-sk.ru</a>
+            <a href="https://t.me/formulask" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Telegram</a>
+          </div>
         </div>
       </div>
     </footer>
