@@ -1,7 +1,7 @@
-import { Shield, Sparkles, Eye, Droplets, Moon, Waves, Gift, Snowflake, Wind, Flame } from 'lucide-react';
+import { Shield, Sparkles, Eye, Droplets, Moon, Waves, Gift, Snowflake, Wind, Flame, FlaskConical } from 'lucide-react';
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  Shield, Sparkles, Eye, Droplets, Moon, Waves, Gift, Snowflake, Wind, Flame,
+  Shield, Sparkles, Eye, Droplets, Moon, Waves, Gift, Snowflake, Wind, Flame, FlaskConical,
 };
 
 interface ProductImageProps {

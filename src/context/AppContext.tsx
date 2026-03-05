@@ -174,9 +174,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setIsDemoMode(true);
 
     const demoOrders: Order[] = [
-      { id: 'ord-001', items: [{ productName: 'Крем-адаптоген «Полярная Защита»', quantity: 1, price: 3490 }, { productName: 'Тоник «Талая Вода»', quantity: 1, price: 1690 }], total: 5180, bonusUsed: 0, bonusEarned: 259, status: 'delivered', date: randomDate(60), donatedToEco: false },
-      { id: 'ord-002', items: [{ productName: 'Набор «Полярный Ритуал»', quantity: 1, price: 7990 }], total: 7990, bonusUsed: 200, bonusEarned: 399, status: 'shipped', date: randomDate(14), donatedToEco: true },
-      { id: 'ord-003', items: [{ productName: 'Сыворотка «Арктическое Сияние»', quantity: 2, price: 4290 }], total: 8580, bonusUsed: 0, bonusEarned: 429, status: 'processing', date: randomDate(2), donatedToEco: false },
+      { id: 'ord-001', items: [{ productName: 'Адаптивный крем-батэр «Арктическая энергия»', quantity: 1, price: 2490 }, { productName: 'Тоник «Северная брусника и мох»', quantity: 1, price: 1890 }], total: 4380, bonusUsed: 0, bonusEarned: 219, status: 'delivered', date: randomDate(60), donatedToEco: false },
+      { id: 'ord-002', items: [{ productName: 'Питательный крем «Постбиотики и северные травы»', quantity: 1, price: 3490 }, { productName: 'Пенка «Арктический Иммуно-Бустер»', quantity: 1, price: 1590 }], total: 5080, bonusUsed: 200, bonusEarned: 254, status: 'shipped', date: randomDate(14), donatedToEco: true },
+      { id: 'ord-003', items: [{ productName: 'Сыворотка «Антиоксиданты Арктики»', quantity: 2, price: 3890 }], total: 7780, bonusUsed: 0, bonusEarned: 389, status: 'processing', date: randomDate(2), donatedToEco: false },
     ];
 
     const demoTxs: LoyaltyTransaction[] = [];
