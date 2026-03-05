@@ -1,10 +1,11 @@
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Check, FlaskConical, Leaf, BookOpen } from 'lucide-react';
+import { ArrowLeft, Check, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { products } from '@/data/products';
 import { useApp } from '@/context/AppContext';
 import ProductImage from '@/components/ProductImage';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export default function ProductPage() {
   const { id } = useParams<{ id: string }>();
@@ -14,8 +15,8 @@ export default function ProductPage() {
   if (!product) {
     return (
       <main className="pt-24 pb-16 min-h-screen container mx-auto px-4 text-center">
-        <p className="text-muted-foreground text-lg">Товар не найден</p>
-        <Link to="/catalog"><Button variant="ghost" className="mt-4">← В каталог</Button></Link>
+        <p className="text-muted-foreground">Товар не найден</p>
+        <Link to="/catalog" className="text-sm text-muted-foreground hover:text-foreground mt-4 inline-block">← Каталог</Link>
       </main>
     );
   }
@@ -24,95 +25,94 @@ export default function ProductPage() {
   const related = products.filter(p => product.relatedIds.includes(p.id));
 
   return (
-    <main className="pt-20 pb-16 min-h-screen">
+    <main className="pt-20 pb-20 min-h-screen">
       <div className="container mx-auto px-4 md:px-8">
-        <Link to="/catalog" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
+        <Link to="/catalog" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8">
           <ArrowLeft className="h-4 w-4" /> Каталог
         </Link>
 
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-16">
-          {/* Gallery */}
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
+        <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-20">
+          {/* Image */}
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
             <ProductImage
               gradientClass={product.gradientClass}
               icon={product.icon}
               name={product.name}
-              className="aspect-square w-full"
+              className="aspect-square w-full rounded-lg"
             />
           </motion.div>
 
           {/* Info */}
-          <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
-            <h1 className="font-display font-light text-3xl md:text-4xl mb-2 tracking-tight">{product.name}</h1>
-            {product.volume && <p className="text-sm text-muted-foreground mb-4">{product.volume}</p>}
-            <p className="text-lg text-muted-foreground mb-6 leading-relaxed">{product.fullDescription}</p>
-            <p className="font-display text-3xl font-bold mb-6">{product.price.toLocaleString('ru-RU')} ₽</p>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
+            <h1 className="font-display font-extralight text-3xl md:text-4xl mb-2 tracking-tight leading-tight">{product.name}</h1>
+            {product.volume && <p className="text-sm text-muted-foreground mb-6">{product.volume}</p>}
+            
+            <p className="text-muted-foreground mb-8 leading-relaxed">{product.fullDescription}</p>
+            
+            <p className="text-2xl font-medium mb-8">{product.price.toLocaleString('ru-RU')} ₽</p>
 
             {inCart > 0 ? (
-              <div className="flex items-center gap-4 mb-8">
-                <Button variant="secondary" size="lg" disabled>
+              <div className="flex items-center gap-3 mb-10">
+                <Button variant="secondary" size="lg" className="rounded-full" disabled>
                   <Check className="h-4 w-4 mr-1" /> В корзине ({inCart})
                 </Button>
-                <Button size="lg" onClick={() => addToCart(product)}>Ещё +1</Button>
+                <Button size="lg" className="rounded-full" onClick={() => addToCart(product)}>Ещё +1</Button>
               </div>
             ) : (
-              <Button variant="hero" size="xl" onClick={() => addToCart(product)} className="mb-8">
+              <Button size="xl" className="rounded-full w-full md:w-auto mb-10" onClick={() => addToCart(product)}>
                 Добавить в корзину
               </Button>
             )}
 
-            {/* Ingredients */}
-            <div className="mb-6">
-              <h3 className="font-display font-semibold text-sm mb-3 text-muted-foreground uppercase tracking-wider">Ключевые активы</h3>
-              <div className="flex flex-wrap gap-2">
-                {product.activeIngredients.map(ing => (
-                  <span key={ing} className="px-3 py-1 rounded-full bg-icy-light text-xs font-medium text-foreground">
-                    {ing}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* How to use */}
-            <div className="glass rounded-2xl p-5 border border-border/50">
-              <div className="flex items-center gap-2 mb-2">
-                <BookOpen className="h-4 w-4 text-muted-foreground" />
-                <h3 className="font-display font-semibold text-sm text-muted-foreground uppercase tracking-wider">Как применять</h3>
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">{product.howToUse}</p>
-            </div>
+            {/* Accordion Details */}
+            <Accordion type="multiple" className="border-t border-border">
+              <AccordionItem value="ingredients">
+                <AccordionTrigger className="text-sm font-medium">Ключевые активы</AccordionTrigger>
+                <AccordionContent>
+                  <div className="flex flex-wrap gap-2">
+                    {product.activeIngredients.map(ing => (
+                      <span key={ing} className="px-3 py-1 rounded-full bg-secondary text-xs">{ing}</span>
+                    ))}
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="howto">
+                <AccordionTrigger className="text-sm font-medium">Как применять</AccordionTrigger>
+                <AccordionContent>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{product.howToUse}</p>
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="science">
+                <AccordionTrigger className="text-sm font-medium">Наука</AccordionTrigger>
+                <AccordionContent>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{product.scienceNote}</p>
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="eco">
+                <AccordionTrigger className="text-sm font-medium">Безопасность и экология</AccordionTrigger>
+                <AccordionContent>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{product.ecoImpact}</p>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </motion.div>
-        </div>
-
-        {/* Science & Eco */}
-        <div className="grid md:grid-cols-2 gap-6 mb-16">
-          <div className="dark-section rounded-2xl p-8">
-            <FlaskConical className="h-6 w-6 mb-3 text-accent" />
-            <h3 className="font-display font-semibold text-lg mb-3">Наука</h3>
-            <p className="text-sm leading-relaxed opacity-70">{product.scienceNote}</p>
-          </div>
-          <div className="bg-card rounded-2xl p-8 border border-border">
-            <Leaf className="h-6 w-6 mb-3 text-primary" />
-            <h3 className="font-display font-semibold text-lg mb-3">Эко-импакт</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">{product.ecoImpact}</p>
-          </div>
         </div>
 
         {/* Related */}
         {related.length > 0 && (
           <section>
-            <h2 className="font-display font-light text-2xl mb-6">Вам также понравится</h2>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+            <h2 className="font-display font-extralight text-2xl md:text-3xl mb-8 tracking-tight">Вам также понравится</h2>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8">
               {related.map(p => (
                 <Link key={p.id} to={`/product/${p.id}`} className="group">
                   <ProductImage
                     gradientClass={p.gradientClass}
                     icon={p.icon}
                     name={p.name}
-                    className="aspect-square mb-3 group-hover:scale-[1.02] transition-transform duration-300"
+                    className="aspect-[3/4] mb-3 group-hover:opacity-90 transition-opacity duration-300"
                   />
-                  <h3 className="font-display text-sm font-semibold group-hover:text-primary transition-colors line-clamp-2">{p.name}</h3>
-                  <p className="font-display font-bold text-sm mt-1">{p.price.toLocaleString('ru-RU')} ₽</p>
+                  <h3 className="text-sm font-medium line-clamp-2 mb-1">{p.name}</h3>
+                  <p className="text-sm">{p.price.toLocaleString('ru-RU')} ₽</p>
                 </Link>
               ))}
             </div>
