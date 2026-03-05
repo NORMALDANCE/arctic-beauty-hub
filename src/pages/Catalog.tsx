@@ -3,14 +3,18 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { SlidersHorizontal, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { products, typeLabels } from '@/data/products';
+import { products, typeLabels, categoryLabels } from '@/data/products';
 import { useApp } from '@/context/AppContext';
 import ProductImage from '@/components/ProductImage';
 
 const categories = [
   { key: 'all', label: 'Все' },
-  { key: 'skincare', label: 'Уходовая косметика' },
-  { key: 'home', label: 'Средства для дома' },
+  { key: 'creams', label: 'Кремы' },
+  { key: 'cleansing', label: 'Очищение' },
+  { key: 'serums', label: 'Сыворотки' },
+  { key: 'body', label: 'Для тела' },
+  { key: 'eyes', label: 'Для глаз' },
+  { key: 'toners', label: 'Тоники' },
 ] as const;
 
 const allTypes = Object.entries(typeLabels);
@@ -162,6 +166,9 @@ export default function CatalogPage() {
                     {product.name}
                   </h3>
                 </Link>
+                {product.volume && (
+                  <p className="text-xs text-muted-foreground mb-1">{product.volume}</p>
+                )}
                 <p className="text-xs text-muted-foreground mb-2 line-clamp-2">{product.description}</p>
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-display font-bold text-base">{product.price.toLocaleString('ru-RU')} ₽</span>

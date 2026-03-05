@@ -43,7 +43,8 @@ export default function ProductPage() {
 
           {/* Info */}
           <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
-            <h1 className="font-display font-light text-3xl md:text-4xl mb-4 tracking-tight">{product.name}</h1>
+            <h1 className="font-display font-light text-3xl md:text-4xl mb-2 tracking-tight">{product.name}</h1>
+            {product.volume && <p className="text-sm text-muted-foreground mb-4">{product.volume}</p>}
             <p className="text-lg text-muted-foreground mb-6 leading-relaxed">{product.fullDescription}</p>
             <p className="font-display text-3xl font-bold mb-6">{product.price.toLocaleString('ru-RU')} ₽</p>
 

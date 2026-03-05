@@ -1,10 +1,12 @@
 export interface Product {
   id: string;
+  slug: string;
   name: string;
   price: number;
+  volume?: string;
   description: string;
   fullDescription: string;
-  category: 'skincare' | 'home';
+  category: 'creams' | 'cleansing' | 'serums' | 'body' | 'eyes' | 'toners';
   type: string;
   activeIngredients: string[];
   howToUse: string;
