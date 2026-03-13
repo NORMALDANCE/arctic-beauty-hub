@@ -31,20 +31,19 @@ export default function AuthPage() {
     }, 1200);
   };
 
-  const handleVerify = () => {
+  const handleVerify = async () => {
     setError('');
-    if (code !== '0000' && code.length !== 4) { setError('Введите 4 цифры'); return; }
+    if (code.length !== 4) { setError('Введите 4 цифры'); return; }
     setLoading(true);
-    setTimeout(() => {
-      if (code === '0000' || code.length === 4) {
-        login(phone);
-        setStep('done');
-        setTimeout(() => navigate('/account'), 800);
-      } else {
-        setError('Неверный код');
-      }
+    try {
+      await login(phone);
+      setStep('done');
+      setTimeout(() => navigate('/account'), 800);
+    } catch (e: any) {
+      setError(e?.message || 'Ошибка авторизации');
+    } finally {
       setLoading(false);
-    }, 1000);
+    }
   };
 
   return (
@@ -77,7 +76,7 @@ export default function AuthPage() {
               <Button variant="hero" size="lg" className="w-full" onClick={handleSendCode} disabled={loading}>
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Получить звонок'}
               </Button>
-              <p className="text-[11px] text-muted-foreground text-center">В демо — введите любой номер, код 0000</p>
+              <p className="text-[11px] text-muted-foreground text-center">В демо — введите любой номер, код любые 4 цифры</p>
             </div>
           )}
 
