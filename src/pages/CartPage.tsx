@@ -21,13 +21,16 @@ export default function CartPage() {
   const maxBonus = Math.min(loyalty.points, Math.floor(cartTotal * 0.3));
   const finalTotal = cartTotal - bonusToSpend;
 
-  const handleOrder = () => {
+  const handleOrder = async () => {
     setIsOrdering(true);
-    setTimeout(() => {
-      placeOrder({ name, phone, address, bonusToSpend, donateToEco });
-      setIsOrdering(false);
+    try {
+      await placeOrder({ name, phone, address, bonusToSpend, donateToEco });
       setOrderPlaced(true);
-    }, 1500);
+    } catch (e) {
+      console.error('Order failed', e);
+    } finally {
+      setIsOrdering(false);
+    }
   };
 
   if (orderPlaced) {
