@@ -17,7 +17,7 @@ const statusInfo: Record<LoyaltyStatus, { color: string; next: string; nextMin: 
 };
 
 export default function AccountPage() {
-  const { user, isAuthenticated, loyalty, orders, logout, donatePoints, fillDemoData, isDemoMode } = useApp();
+  const { user, isAuthenticated, loyalty, orders, logout, donatePoints, fillDemoData, isDemoMode, authLoading } = useApp();
   const navigate = useNavigate();
   const [donateAmount, setDonateAmount] = useState(100);
   const [donating, setDonating] = useState(false);
