@@ -31,7 +31,6 @@ export default function CartPage() {
     } finally {
       setIsOrdering(false);
     }
-    }, 1500);
   };
 
   if (orderPlaced) {
